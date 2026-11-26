@@ -62,10 +62,17 @@ zero. This follows the Boksburg audit rule: no suburb page without volume.
 ## Deploy
 
 Cloudflare Pages, project `plinth-renovations-cape-town`, no build command,
-output directory `site-output`. Pushing to `main` redeploys.
+output directory `site-output`.
+
+The project is a Direct Upload project, so Cloudflare will not attach a Git
+integration to it (API error `8000069`). `.github/workflows/deploy.yml` is the
+trigger instead: any push to `main` that changes `site-output/` publishes it
+from GitHub Actions with Wrangler. Nothing is uploaded by hand.
+
+Repo secrets: `CLOUDFLARE_API_TOKEN` (Cloudflare Pages: Edit) and
+`CLOUDFLARE_ACCOUNT_ID`.
 
 ## Open items
 
 - Estimate form has no handler yet (needs an inbox or a form service).
 - Real starting prices should replace the market ranges when the owner supplies them.
-- Custom domain not chosen; canonicals currently point at the pages.dev host.
