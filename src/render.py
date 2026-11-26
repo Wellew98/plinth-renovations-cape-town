@@ -16,7 +16,7 @@ import photos
 from library import LIBRARY
 import ui
 from ui import (
-    BUSINESS, CITY, DOMAIN, EMAIL, PHONE, STREET, TEL,
+    BUSINESS, CITY, DOMAIN, EMAIL, PHONE, TEL,
     card, checklist, cta_band, faq, floaters, footer, gallery, grid, head, header,
     hero, page_hero, section, steps, ticks, topbar,
 )
@@ -140,8 +140,8 @@ FLOW = [
 ]
 
 WHY_COPY = (
-    "<p>We are <strong>Plinth Renovations and Construction</strong>, based at "
-    f"{STREET}, {CITY.split(',')[0]}. After years working on homes across the Northern "
+    "<p>We are <strong>Plinth Renovations and Construction</strong>, based in "
+    f"{CITY.split(',')[0]}, Cape Town. After years working on homes across the Northern "
     "Suburbs and the greater city, we build for what most contractors underestimate: this climate.</p>"
     "<p>At the foot of Table Mountain your home takes a unique beating. Atlantic salt air "
     "corrodes fixtures and fasteners. The summer Cape Doctor drives dust and UV into paint and "
@@ -230,7 +230,6 @@ def business_schema(extra=None):
         "image": DOMAIN + "/images/" + photos.HERO["file"],
         "address": {
             "@type": "PostalAddress",
-            "streetAddress": STREET,
             "addressLocality": "Goodwood",
             "addressRegion": "Western Cape",
             "postalCode": "7460",
@@ -258,7 +257,7 @@ def service_schema(svc):
         "name": f'{svc["name"]} in Cape Town',
         "serviceType": svc["name"],
         "provider": {"@type": "HomeAndConstructionBusiness", "name": BUSINESS, "telephone": TEL,
-                     "address": {"@type": "PostalAddress", "streetAddress": STREET,
+                     "address": {"@type": "PostalAddress",
                                  "addressLocality": "Goodwood", "postalCode": "7460", "addressCountry": "ZA"}},
         "areaServed": {"@type": "City", "name": "Cape Town"},
         "url": f"{DOMAIN}/{slug}",
@@ -608,7 +607,7 @@ def build_areas_index():
     ]
     body = page_hero(
         "Service Areas", "Where Plinth Works in Cape Town",
-        "Based at 64 Oxford Street, Richmond Estate, Goodwood. We cover Cape Town within about "
+        "Based in Goodwood. We cover Cape Town within about "
         "25km, and Stellenbosch or Somerset West by arrangement for larger renovations.",
         kicker="Goodwood based · Cape Town wide",
     )
@@ -637,7 +636,7 @@ ABOUT_PARAS = (
     "<p>Plinth started with a simple frustration: vague quotes, moving prices and messy sites. "
     "We do the opposite: written scope, fixed price, daily tidy, photo updates, and a handover "
     "you can walk through without a snag list.</p>"
-    "<p>Based at 64 Oxford Street, Richmond Estate, Goodwood, we specialise in the homes that make "
+    "<p>Based in Goodwood, we specialise in the homes that make "
     "up most of Cape Town: facebrick and plaster 70s to 90s houses, townhouses and family homes "
     "that need real work done properly, not a patch that fails by the next winter.</p>"
 )
@@ -656,7 +655,7 @@ def build_about():
                  "Coastal-correct materials (stainless, treated timber, flexible waterproofing)",
                  "12-month workmanship warranty on renovations"])
         + "</div>"
-        + checklist("Fast Facts", [f"Based: {STREET}, Goodwood, Cape Town",
+        + checklist("Fast Facts", ["Based: Goodwood, Cape Town",
                                    f"Phone: {PHONE}",
                                    "Hours: Mon to Fri 7 to 18, Sat 8 to 14",
                                    "Service: Cape Town within about 25km",
@@ -677,8 +676,8 @@ def build_about():
     )
     return page(
         "about", "About Plinth Renovations | Goodwood, Cape Town",
-        "Plinth Renovations and Construction is based at 64 Oxford Street, Richmond Estate, "
-        "Goodwood, serving Cape Town with written scopes and fixed prices.", body,
+        "Plinth Renovations and Construction is based in Goodwood, Cape Town, "
+        "serving the city with written scopes and fixed prices.", body,
         schema=business_schema(), crumbs=[("About", "/about")],
     )
 
@@ -714,7 +713,7 @@ def build_contact():
         '<div class="why"><div class="reveal">'
         f"<p><strong>Phone and WhatsApp</strong><br><a href=\"tel:{TEL}\">{PHONE}</a></p>"
         f"<p><strong>Email</strong><br><a href=\"mailto:{EMAIL}\">{EMAIL}</a></p>"
-        f"<p><strong>Address</strong><br>{STREET},<br>{CITY}</p>"
+        f"<p><strong>Address</strong><br>{CITY}</p>"
         "<p><strong>Hours</strong><br>Monday to Friday, 7am to 6pm<br>Saturday, 8am to 2pm</p>"
         "<p><strong>Service area</strong><br>Cape Town within about 25km of Goodwood. "
         "Stellenbosch and Somerset West by arrangement for larger renovations.</p>"
@@ -1003,7 +1002,7 @@ def main():
          "We do not sell or rent your information. Quote requests are kept only as long as needed "
          "to answer them and to keep a record of work done.",
          f"You can ask us what we hold about you, or ask us to delete it, by calling {PHONE}.",
-         f"Information officer: Plinth Renovations and Construction, {STREET}, {CITY}."]), "0.2"))
+         f"Information officer: Plinth Renovations and Construction, {CITY}."]), "0.2"))
     pages.append(("terms", build_simple(
         "terms", "Terms", "Terms of Use | Plinth Renovations",
         "The terms that apply to this website and to estimates issued by Plinth Renovations.",

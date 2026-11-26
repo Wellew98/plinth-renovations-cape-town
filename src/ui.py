@@ -11,7 +11,6 @@ import photos
 BUSINESS = "Plinth Renovations and Construction"
 PHONE = "066 150 5770"
 TEL = "+27661505770"
-STREET = "64 Oxford Street, Richmond Estate"
 CITY = "Goodwood, Cape Town, 7460"
 HOURS_TOP = "Mon to Fri 7AM to 6PM | Sat 8AM to 2PM"
 DOMAIN = "https://plinthrenovations.co.za"
@@ -266,7 +265,7 @@ def footer():
         "<footer><div class=\"wrap\"><div class=\"foot-grid\">"
         "<div><p><strong style=\"color:#fff\">Plinth Renovations and Construction</strong><br>"
         "Built on vision, crafted with precision.<br>"
-        f"{STREET},<br>{CITY}</p>"
+        f"{CITY.split(',', 1)[0]}, Cape Town, {CITY.rsplit(', ', 1)[1]}</p>"
         f'<p><a href="tel:{TEL}">{PHONE}</a><br>'
         f'<a href="mailto:{EMAIL}">{EMAIL}</a><br>'
         '<a href="https://web.facebook.com/people/Plinth-Renovations-Construction/61594305267891/" '

@@ -114,7 +114,7 @@ ABOUT = page(
     "Plinth Renovations and Construction is a Cape Town renovation company based in Goodwood. One team, written scope, and the water diagnosed first.",
     section(
         "<h1>About Plinth Renovations and Construction</h1>"
-        '<div class="section__lead"><p>We are a renovation and construction company based at 64 Oxford Street in Richmond Estate, Goodwood, on the northern side of Cape Town. We work on houses and apartments within about 25 km of that base.</p></div>'
+        '<div class="section__lead"><p>We are a renovation and construction company based in Goodwood, on the northern side of Cape Town. We work on houses and apartments within about 25 km of that base.</p></div>'
     )
     + section(
         "<h2>Why we start with the water</h2>"
@@ -143,13 +143,13 @@ ABOUT = page(
 CONTACT = page(
     "contact",
     "Contact Plinth Renovations | Goodwood, Cape Town",
-    "Call 066 150 5770 or send an estimate request. Plinth Renovations and Construction, 64 Oxford Street, Richmond Estate, Goodwood, Cape Town.",
+    "Call 066 150 5770 or send an estimate request. Plinth Renovations and Construction, Goodwood, Cape Town.",
     section(
         "<h1>Contact Plinth Renovations</h1>"
         '<div class="section__lead"><p>The fastest way to reach us is the phone. If we are on a site we will call you back the same day.</p></div>'
         '<div class="grid grid--2" style="margin-top:28px">'
         f'<div class="card"><h3>Call</h3><p><a class="wc-phone" href="tel:{PHONE}"><strong>066 150 5770</strong></a></p><p>Mon to Fri, 7AM to 6PM. Saturday, 8AM to 2PM.</p></div>'
-        "<div class=\"card\"><h3>Visit</h3><p>64 Oxford Street<br>Richmond Estate<br>Goodwood<br>Cape Town, 7460</p><p>Please call before coming, as we are often on site.</p></div>"
+        "<div class=\"card\"><h3>Visit</h3><p>Goodwood<br>Cape Town, 7460</p><p>Please call before coming, as we are often on site.</p></div>"
         '<div class="card"><h3>Estimates</h3><p>Free written estimates after a site visit, anywhere within about 25 km of Goodwood.</p><p><a href="/estimate">Request an estimate</a></p></div>'
         '<div class="card"><h3>Areas</h3><p>Northern Suburbs, City Bowl, Atlantic Seaboard and Southern Suburbs. Stellenbosch and Somerset West by arrangement.</p><p><a href="/service-areas">See service areas</a></p></div>'
         "</div>"
@@ -293,7 +293,7 @@ COMPLAINTS = page(
     section("<h1>Complaints policy</h1>"
             '<div class="section__lead"><p>If something is not right, tell us early. Almost every complaint we can fix is cheaper and faster to fix while we are still on site.</p></div>'
             "<h2>How to raise it</h2>"
-            "<p>Call <a class=\"wc-phone\" href=\"tel:+27661505770\">066 150 5770</a>, or write to us at 64 Oxford Street, Richmond Estate, Goodwood, Cape Town, 7460. Tell us the address, what is wrong and when you first noticed it. Photographs help.</p>"
+            "<p>Call <a class=\"wc-phone\" href=\"tel:+27661505770\">066 150 5770</a>, or find us in Goodwood, Cape Town, 7460. Tell us the address, what is wrong and when you first noticed it. Photographs help.</p>"
             "<h2>What happens next</h2>"
             "<p>We will acknowledge your complaint and tell you who is handling it. We will inspect the work, and where the fault is ours we will put it right. Where the cause is outside our scope, we will explain what we found and what the correct repair is.</p>"
             "<h2>If we cannot agree</h2>"
@@ -391,7 +391,6 @@ BIZ = {
     "description": "Renovations, waterproofing, damp repair, painting, kitchens, bathrooms and extensions across Cape Town.",
     "address": {
         "@type": "PostalAddress",
-        "streetAddress": "64 Oxford Street, Richmond Estate",
         "addressLocality": "Goodwood",
         "addressRegion": "Western Cape",
         "postalCode": "7460",
