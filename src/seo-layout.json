@@ -347,10 +347,10 @@
     "Stucco Italiano finishes",
     "What plastering costs"
    ],
-   "word_target": 430,
-   "compact": true,
+   "word_target": 900,
+   "compact": false,
    "done": false,
-   "content_notes": "Absorbs stucco Italiano cape town at 20 and 4.58.",
+   "content_notes": "Absorbs stucco Italiano cape town at 20 and 4.58. Dec 2026: taken off the compact cap and deepened (damp repair section and FAQ) because it ranks near page 1 at about position 15.",
    "image": "plaster-ceiling-bulkheads-cape-town.jpg",
    "image_alt": "Coffered plaster ceiling under construction, with the crew working on the bulkheads",
    "gallery": [

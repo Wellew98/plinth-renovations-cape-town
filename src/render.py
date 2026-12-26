@@ -6,6 +6,7 @@ area targeting come from the measured DataForSEO build.
 """
 
 import json
+import os
 import re
 import shutil
 from datetime import datetime, timezone
@@ -24,7 +25,7 @@ from ui import (
 SRC = Path(__file__).resolve().parent
 ROOT = SRC.parent
 OUT = ROOT / "site-output"
-ORIG = Path(r"C:\Users\DELL\OneDrive\Desktop\_archive\PLINTH")
+ORIG = Path(os.environ.get("PLINTH_ORIG", r"C:\Users\DELL\OneDrive\Desktop\_archive\PLINTH"))
 
 content = json.loads((SRC / "content.json").read_text(encoding="utf-8"))
 LAYOUT = json.loads((SRC / "seo-layout.json").read_text(encoding="utf-8"))
@@ -171,8 +172,8 @@ def page(slug, title, description, body, schema=None, crumbs=None):
         ) + "</script>"
 
     ld = ""
-    if schema:
-        ld = '<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False) + "</script>"
+    for block in (schema if isinstance(schema, list) else [schema] if schema else []):
+        ld += '<script type="application/ld+json">' + json.dumps(block, ensure_ascii=False) + "</script>"
 
     og_img = f'{DOMAIN}/images/{photos.HERO["file"]}'
     return f"""<!DOCTYPE html>
@@ -218,6 +219,13 @@ def page(slug, title, description, body, schema=None, crumbs=None):
 """
 
 
+# Profiles that belong to the business. Google uses sameAs to tie the site to the
+# Google Business Profile and socials. Add the GBP share link here when the owner supplies it.
+SAME_AS = [
+    "https://web.facebook.com/people/Plinth-Renovations-Construction/61594305267891/",
+]
+
+
 def business_schema(extra=None):
     s = {
         "@context": "https://schema.org",
@@ -244,6 +252,8 @@ def business_schema(extra=None):
             {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "14:00"},
         ],
     }
+    if SAME_AS:
+        s["sameAs"] = list(SAME_AS)
     if extra:
         s.update(extra)
     return s
@@ -387,6 +397,8 @@ def build_services():
 
 def build_service(svc):
     slug = svc["slug"]
+    counter = iter(range(1, 20))
+    n = lambda: f"{next(counter):02d}"
     hub_name, hub_url = HUBS[svc["hub"]]
     lead = svc["leader"]
     sub_cards = [
@@ -418,7 +430,7 @@ def build_service(svc):
     else:
         svc_photos = [ph for ph in photos.PHOTOS + photos.STOCK if ph["service"] == pkey]
     body += section(
-        head("01", svc["name"], svc["intro_heading"])
+        head(n(), svc["name"], svc["intro_heading"])
         + '<div class="prose reveal">'
         + "".join(f"<p>{escape(x.strip())}</p>" for x in svc["intro_body"].split("\n\n") if x.strip())
         + "</div>"
@@ -430,24 +442,37 @@ def build_service(svc):
         alts = dict(LIBRARY)
         items = [{"file": n, "alt": alts.get(n, ""), "caption": ""} for n in strip]
         body += section('<div class="reveal">' + gallery(items, layout="strip") + "</div>", cls="ghost strip-tight")
-    body += section(head("02", "What it covers", svc["detail_heading"], svc["detail_intro"]) + grid(sub_cards),
+    body += section(head(n(), "What it covers", svc["detail_heading"], svc["detail_intro"]) + grid(sub_cards),
         cls="ghost")
-    body += section(head("03", "Cost", cost["heading"]) + cost_html + cta_band(
+    deep = svc.get("deep")
+    if deep:
+        body += section(
+            head(n(), deep["label"], deep["heading"])
+            + '<div class="prose reveal">'
+            + "".join(f"<p>{escape(x.strip())}</p>" for x in deep["body"].split("\n\n") if x.strip())
+            + "</div>"
+            + ('<div class="reveal">' + ticks(deep["signs"]) + "</div>" if deep.get("signs") else "")
+        )
+    body += section(head(n(), "Cost", cost["heading"]) + cost_html + cta_band(
         f'Get a written {svc["name"].lower()} estimate', svc["cta_subtext"]), cls="cream")
     body += section(
-        head("04", "How It Works", svc["process"]["heading"]) + steps(
+        head(n(), "How It Works", svc["process"]["heading"]) + steps(
             [(s["step"], s["detail"]) for s in svc["process"]["steps"]])
         + '<div class="why" style="margin-top:48px"><div class="reveal">'
         + ticks([f'{w["point"]}: {w["detail"]}' for w in svc["whyus"]])
         + "</div>" + checklist("The Plinth Standard", STANDARD) + "</div>",
         cls="blueprint",
     )
+    faq_items = [(f["q"], f["a"]) for f in svc.get("faq", [])]
+    if faq_items:
+        body += section(head(n(), "FAQ", svc.get("faq_heading", f'{svc["name"]} questions'))
+                        + faq(faq_items), cls="ghost")
     others = [a for a in SERVICES if a["hub"] == "service-areas" and a["key"] != svc["key"]]
     area_links = "".join(
         f'<a class="chip" href="/{a["slug"]}">{escape(a["name"])}</a>' for a in others
     )
     body += section(
-        head("05", "Where we work", f'{svc["name"]} across Cape Town',
+        head(n(), "Where we work", f'{svc["name"]} across Cape Town',
              "We are based in Goodwood and cover Cape Town within about 25km.")
         + f'<div class="chips reveal">{area_links}'
         + '<a class="chip" href="/service-areas">All service areas</a>'
@@ -456,7 +481,12 @@ def build_service(svc):
     )
     return page(
         slug, svc["title_tag"], svc["meta_description"], body,
-        schema=service_schema(svc), crumbs=[(hub_name, hub_url), (svc["name"], f"/{slug}")],
+        schema=[service_schema(svc)] + ([{
+            "@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q,
+                            "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq_items],
+        }] if faq_items else []),
+        crumbs=[(hub_name, hub_url), (svc["name"], f"/{slug}")],
     )
 
 

@@ -538,7 +538,42 @@
         }
       ],
       "teaser": "Plaster repair, skimming, cornices and stucco Italiano finishes.",
-      "cta_subtext": "Send a photo of the wall and we will tell you whether it needs a skim or a repair."
+      "cta_subtext": "Send a photo of the wall and we will tell you whether it needs a skim or a repair.",
+      "deep": {
+        "label": "Damp and leaks",
+        "heading": "Plaster repairs after a leak or damp",
+        "body": "When plaster fails, water behind it is the usual reason. A roof leak, a cracked parapet, a missing damp course or rain driven against a north-facing wall all end the same way: the bond between plaster and brick breaks, salts come through, and the paint lifts.\n\nPatching the surface does not fix that. If the wall is still wet, new plaster lets go again, usually by the next winter. So a repair starts with the source of the water, which is often outside the room where the damage shows. Once the cause is dealt with and the wall has dried out, we cut the damaged plaster back to sound material and replaster to match the wall around it.",
+        "signs": [
+          "Paint that bubbles, flakes or turns powdery in the same patch every winter",
+          "A hollow sound when you tap the wall",
+          "White, crusty salt marks on the surface",
+          "Cracks that come back after they were filled",
+          "A damp line along the bottom of the wall"
+        ]
+      },
+      "faq_heading": "Plastering questions from Cape Town homeowners",
+      "faq": [
+        {
+          "q": "Can you plaster over old plaster?",
+          "a": "Only if it is sound. Old plaster that is firm and dry can take a skim coat. Plaster that sounds hollow, crumbles or is damp has to come off first, or the new coat fails with it."
+        },
+        {
+          "q": "Why does my plaster keep cracking after it is filled?",
+          "a": "Because the filler treated the crack, not the cause. Ground movement, a moving roof structure, damp or the wrong mix all reopen cracks. We find out which it is before we decide how to repair it."
+        },
+        {
+          "q": "When can new plaster be painted?",
+          "a": "When it is properly dry, and that depends on the thickness, the weather and the season. We check with a moisture meter rather than guessing, because paint over damp plaster blisters."
+        },
+        {
+          "q": "Do you also paint after plastering?",
+          "a": "Yes. The same team does plastering and painting, so the wall is prepared, finished and painted in one job with one written scope."
+        },
+        {
+          "q": "Do you do stucco Italiano and decorative finishes?",
+          "a": "Yes. Stucco Italiano and other textured finishes are applied by hand, and you approve a sample before we start on the wall."
+        }
+      ]
     },
     {
       "key": "tiling",
