@@ -114,3 +114,8 @@
    Waterproofing" wraps to two lines while the others do not; reserve the second
    line on every column so the four link lists start on the same baseline */
 @media (min-width:601px){.foot-grid h4{min-height:2.4em}}
+
+/* step cards are white but sit in the dark band, so they inherited its cream text
+   and "How the job runs" could not be read on any service page */
+.blueprint .step,.blueprint .step p{color:#3d3a33}
+.blueprint .step h3{color:#111}

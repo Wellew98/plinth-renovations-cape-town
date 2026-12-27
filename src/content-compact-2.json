@@ -366,32 +366,32 @@
       "leader": {
         "eyebrow": "Painters, Durbanville",
         "h1": "Painters Durbanville",
-        "cta_line": "Exterior paint in Durbanville takes sun on one face and driving rain on the other. Preparation decides which one wins."
+        "cta_line": "Repainting a house in Durbanville? Check the walls for damp, chalk and loose plaster before you choose a colour."
       },
-      "intro_heading": "Painting in Durbanville",
-      "intro_body": "Painters in Durbanville work on walls that are chalky, cracked or holding damp that has been painted over before. Paint applied to a damp or unprepared wall fails within two winters, usually on the elevation that takes the weather.\n\nWe wash, scrape and repair first, treat damp at its source, then use a coating system matched to the surface. Interior work is done room by room with daily clean-up, so the house stays usable.",
-      "detail_heading": "Painters Durbanville: interior and exterior",
-      "detail_intro": "Interior, exterior and the surfaces that usually get skipped.",
+      "intro_heading": "What to know before you repaint",
+      "intro_body": "Outside painting in Durbanville has to fit around a wet winter. Paint needs a dry wall and dry weather, so the drier months are easier for exterior work. Rooms inside can be painted at any time of year if the walls are dry.\n\nThe first three checks below need only your hand and a coin. Together, the five will help you describe the job and compare quotes that look far apart.",
+      "detail_heading": "Painters Durbanville: what we can quote for",
+      "detail_intro": "Tell us which of these you need, or send photos if you are not sure.",
       "subitems": [
         {
           "name": "Interior painting",
-          "desc": "Walls, ceilings and trim, patched and primed, with rooms handed back daily."
+          "desc": "Walls, ceilings and trim, with holes and cracks filled and bare patches primed first."
         },
         {
           "name": "Exterior walls",
-          "desc": "Chalky plaster and cracks repaired, then a weather-resistant coating system."
+          "desc": "Washing, loose paint and plaster removed, repairs, primer, then the finishing coats."
         },
         {
           "name": "Roof painting",
-          "desc": "Roofs coated for protection and heat, after leaks are repaired."
+          "desc": "For sound pitched roofs. Roof paint will not fix a leak, so repairs come first."
         },
         {
           "name": "Damp before paint",
-          "desc": "The cause treated first, because paint over damp fails within a season."
+          "desc": "The source of the water is dealt with first, then the wall is left to dry."
         }
       ],
       "cost": {
-        "heading": "What painting in Durbanville costs",
+        "heading": "What changes the price of painting in Durbanville",
         "columns": [
           "Factor",
           "Why it moves the number"
@@ -399,48 +399,48 @@
         "rows": [
           [
             "Preparation",
-            "Chalky, cracked or damp walls take longer than the painting."
+            "Chalky, hollow or damp walls need more work before the first coat."
           ],
           [
             "Height and access",
-            "Double storeys need scaffolding before a brush is lifted."
+            "Double-storey walls may need scaffolding."
           ],
           [
-            "Coating system",
-            "Interior washable, exterior acrylic and roof coatings differ in price."
+            "Paint and coats",
+            "Products differ in price, and a strong colour change can need an extra coat."
           ]
         ],
-        "note": "We quote after seeing the surfaces, not from a photo of the good wall."
+        "note": "When you compare quotes, check that each one names the primer and paint, the number of coats, the repairs included, and what happens if a wall is too damp to paint."
       },
       "process": {
-        "heading": "How we work",
+        "heading": "How the job runs",
         "steps": [
           {
-            "step": "1. Assess",
-            "detail": "Surfaces, damp and previous coatings checked before quoting."
+            "step": "1. Look",
+            "detail": "Walls, damp and old coatings are checked before we quote."
           },
           {
             "step": "2. Prepare",
-            "detail": "Clean, scrape, fill, sand. Most of the work happens here."
+            "detail": "Clean, scrape, fill and sand."
           },
           {
-            "step": "3. Prime and repair",
-            "detail": "The right primer, with cracks and damp treated first."
+            "step": "3. Prime",
+            "detail": "Bare, chalky or repaired areas are primed."
           },
           {
-            "step": "4. Apply and inspect",
-            "detail": "Two coats, then a walkthrough before we pack up."
+            "step": "4. Paint and inspect",
+            "detail": "Finishing coats go on, then you walk through it with us."
           }
         ]
       },
       "whyus": [
         {
-          "point": "Preparation is the job",
-          "detail": "The difference between five years and two."
+          "point": "Preparation is itemised",
+          "detail": "The written quote lists the repairs, not only the painting."
         },
         {
-          "point": "Damp treated, not hidden",
-          "detail": "We deal with the cause before the colour goes on."
+          "point": "Damp is dealt with first",
+          "detail": "If a wall is wet, we say so before anyone opens a tin."
         },
         {
           "point": "Neat in a lived-in house",
@@ -448,7 +448,187 @@
         }
       ],
       "teaser": "Interior and exterior painting across Durbanville, prepared to last.",
-      "cta_subtext": "Tell us the rooms or walls and we will quote after seeing the surfaces."
+      "cta_subtext": "Send photos of the walls, including the worst one, and tell us which rooms or sides of the house you want painted.",
+      "guide": {
+        "label": "Check first",
+        "heading": "Five checks before you hire a painter",
+        "intro": "The source is linked under each one so you can read it yourself.",
+        "items": [
+          {
+            "title": "Rub the wall",
+            "text": "If powder comes off on your hand, the old paint is chalking. Plascon's sheet for its Micatex wall paint says to remove the chalk completely, then use a bonding liquid or plaster primer before the new coat.",
+            "source": [
+              "Plascon Micatex data sheet",
+              "https://www.toolcentre.co.za/media/catalog/product/m/i/Micatex.pdf"
+            ]
+          },
+          {
+            "title": "Tap the plaster",
+            "text": "Tap along the wall with the edge of a coin. A hollow sound means the plaster has come loose. Plascon says to cut those areas out and replaster them.",
+            "source": [
+              "Plascon common problems guide",
+              "https://eis.co.za/wp-content/uploads/2024/12/CommonProblems-Plascon.pdf"
+            ]
+          },
+          {
+            "title": "Look for white salt marks",
+            "text": "They usually mean water is getting in. Look for cracks, poor drainage and leaking gutters or flashings. Plascon's advice is to fix the cause, brush the salt off dry, then wait three weeks to see if it returns before painting.",
+            "source": [
+              "Plascon common problems guide",
+              "https://eis.co.za/wp-content/uploads/2024/12/CommonProblems-Plascon.pdf"
+            ]
+          },
+          {
+            "title": "Ask for a moisture reading",
+            "text": "Dulux says its Weathershield wall paint should go on a surface with no more than 12% moisture, and not in wet weather or below 10°C. New plaster needs about a week of drying for every 5 mm of thickness, and longer in cold or damp weather.",
+            "source": [
+              "Dulux Weathershield data sheet",
+              "https://res.cloudinary.com/dzqbspc1j/image/upload/v1713519459/1_dt_4_1_exterior_weathersheildsmooth_0a7abfaf9b.pdf"
+            ]
+          },
+          {
+            "title": "Check the rules for your house",
+            "text": "In an estate, ask for the approved colours before you get quotes. If the house is older than 60 years or in a heritage area, ask the City whether you need a permit. In heritage areas the rules can cover painting.",
+            "source": [
+              "City of Cape Town heritage guide",
+              "https://www.capetown.gov.za/Family%20and%20home/residential-property-and-houses/build-or-renovate-your-property/your-heritage-site-or-building"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "roof-repairs-durbanville",
+      "name": "Roof Repairs Durbanville",
+      "leader": {
+        "eyebrow": "Roof repairs, Durbanville",
+        "h1": "Roof Repairs Durbanville",
+        "cta_line": "A stain on the ceiling rarely sits under the hole. Here is how to narrow it down, and what a repair should include."
+      },
+      "intro_heading": "What to tell a roofer first",
+      "intro_body": "A roof leak usually shows up as a stain indoors, but the stain only shows where the water ended up. Finding where it got in is the first part of the job, and the part that decides the price.\n\nYou can help by noting when it leaks: in every rain, only in wind, or days later. If it also leaks in dry weather, the cause may be a geyser or a pipe instead of the roof.",
+      "guide": {
+        "label": "Check first",
+        "heading": "Before you repair a Durbanville roof",
+        "intro": "General guidance, with the source linked under each point.",
+        "items": [
+          {
+            "title": "Look at the tiles and valleys first",
+            "text": "Cracked or shifted tiles and blocked valleys are common causes on a tiled roof. Water can run along the layer under the tiles before it drips. From inside the roof space, wet timber looks darker than dry timber. Take a photo, and please do not climb onto a wet roof.",
+            "source": [
+              "Property24 guide to tiled roof leaks",
+              "https://property24.com/articles/tiled-roof-repair-tips-how-to-find-and-fix-a-leak/25723"
+            ]
+          },
+          {
+            "title": "Ask about the layer under the tiles",
+            "text": "Guidance on South Africa's roofing standard says tiled roofs within 30 km of the sea should have a membrane under the tiles, whatever the slope. Durbanville is within that distance. If tiles are coming off for a repair, ask whether the membrane is there and what state it is in.",
+            "source": [
+              "SANS 10400 roof waterproofing guide",
+              "https://sans10400.org.za/waterproofing-roofs"
+            ]
+          },
+          {
+            "title": "Keep the same tile if you can",
+            "text": "The City lists replacing roof tiles or sheets as a minor repair that needs no approval. Changing to a different type of tile does need approval.",
+            "source": [
+              "City of Cape Town minor works guide",
+              "https://www.capetown.gov.za/Family%20and%20home/residential-property-and-houses/property-maintenance/guide-to-minor-works"
+            ]
+          },
+          {
+            "title": "Do not paint over a leak",
+            "text": "Dulux says its Roofguard roof paint is not made to act as a waterproofer, or for flat roofs where water stands. Find and repair the leak first.",
+            "source": [
+              "Dulux Roofguard data sheet",
+              "https://msp.images.akzonobel.com/prd/dh/ezadlx/documents/3a/c8/bf/58/dulux_roofguard.pdf"
+            ]
+          },
+          {
+            "title": "Be careful with old fibre-cement sheets",
+            "text": "Older sheets can contain asbestos. Do not drill, sand or scrub them. Repairing asbestos cement is work for a registered asbestos contractor under the 2020 regulations.",
+            "source": [
+              "Asbestos Abatement Regulations, 2020",
+              "https://www.gov.za/sites/default/files/gcis_document/202011/43893rg11196gon1196.pdf"
+            ]
+          }
+        ]
+      },
+      "detail_heading": "Roof repairs Durbanville: what we can quote for",
+      "detail_intro": "Send photos if you are not sure which one you need.",
+      "subitems": [
+        {
+          "name": "Broken or loose tiles",
+          "desc": "Damaged tiles replaced and shifted tiles put back."
+        },
+        {
+          "name": "Valleys and flashings",
+          "desc": "Debris cleared, and worn metal or seals replaced where roofs and walls meet."
+        },
+        {
+          "name": "Metal roof sheets",
+          "desc": "Loose sheets and rusted screws refixed or replaced."
+        },
+        {
+          "name": "Ceiling damage",
+          "desc": "Stained or sagging board repaired once the leak has stopped."
+        }
+      ],
+      "cost": {
+        "heading": "What changes the price of a roof repair",
+        "columns": [
+          "Factor",
+          "Why it moves the number"
+        ],
+        "rows": [
+          [
+            "Access",
+            "A steep or double-storey roof may need scaffolding."
+          ],
+          [
+            "Extent",
+            "One broken tile is a small job. A failed valley means lifting tiles on both sides."
+          ],
+          [
+            "What is underneath",
+            "Rotten timber or a torn membrane only shows once tiles are lifted."
+          ]
+        ],
+        "note": "Ask for a quote that says what happens to the price if hidden damage turns up."
+      },
+      "process": {
+        "heading": "How the job runs",
+        "steps": [
+          {
+            "step": "1. Look",
+            "detail": "The roof, flashings and ceiling are checked."
+          },
+          {
+            "step": "2. Find the entry point",
+            "detail": "The leak is traced before anything is replaced."
+          },
+          {
+            "step": "3. Quote",
+            "detail": "You get the repair and materials in writing."
+          },
+          {
+            "step": "4. Repair and test",
+            "detail": "The repair is done, then checked with water."
+          }
+        ]
+      },
+      "whyus": [
+        {
+          "point": "Repair or replace",
+          "detail": "We tell you if a repair is not worth paying for."
+        },
+        {
+          "point": "Based in Goodwood",
+          "detail": "Durbanville is inside our normal working area."
+        }
+      ],
+      "teaser": "Broken tiles, valleys, flashings and leaks across Durbanville.",
+      "cta_subtext": "Send a photo of the stain, one of the roof from the ground, and tell us when it leaks."
     },
     {
       "key": "waterproofing-somerset-west",

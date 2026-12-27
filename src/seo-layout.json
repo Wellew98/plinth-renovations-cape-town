@@ -92,7 +92,7 @@
    "word_target": 450,
    "compact": false,
    "done": false,
-   "content_notes": "Hub. Copies the sub-threshold suburbs as sections: Bellville, Brackenfell, Parow, Table View, Milnerton, Goodwood."
+   "content_notes": "Hub. Bellville, Brackenfell, Parow, Table View, Southern Suburbs and Somerset West renovations pages merged here 2026-12-27."
   },
   {
    "key": "our-work",
@@ -519,25 +519,48 @@
    "cat2": "area",
    "hub": "service-areas",
    "title": "Painters Durbanville | Plinth Renovations",
-   "meta": "Painters in Durbanville for interior and exterior work, including roof painting. Surface prep and damp treatment first.",
+   "meta": "Painters in Durbanville for inside and outside walls. Five checks to do before you hire, what a quote should include, and a free written estimate.",
    "h1": "Painters Durbanville",
    "h2": [
-    "Interior painting in Durbanville",
-    "Exterior and roof painting",
-    "Damp before paint",
-    "What painting costs"
+    "What to know before you repaint",
+    "Five checks before you hire a painter",
+    "What we can quote for",
+    "What changes the price"
    ],
    "word_target": 420,
-   "compact": true,
+   "compact": false,
    "done": false,
-   "content_notes": "90 plus 30 from durbanville painters, same intent, one page. Second-strongest area page.",
-   "image": "corridor-ceiling-lighting-cape-town.jpg",
-   "image_alt": "Corridor ceiling with LED cove lighting and painted bulkheads",
-   "gallery": [
-    "painting-interior-roller.jpg",
-    "peeling-paint-before-repaint.jpg",
-    "painting-wall-hand-roller.jpg"
-   ]
+   "content_notes": "Rewritten 2026-12-27 with sourced advice. compact is off because the 400 to 500 word limit would cut the checks; the keyword rules still apply. Needs team facts: see the Page check doc.",
+   "image": "peeling-paint-before-repaint.jpg",
+   "image_alt": "Old outside wall with peeling paint and a long crack",
+   "gallery": []
+  },
+  {
+   "key": "roof-repairs-durbanville",
+   "url": "/roof-repairs-durbanville",
+   "keyword": "roof repairs durbanville",
+   "msv": 30,
+   "cpc": null,
+   "cat1": "repairs",
+   "cat2": "area",
+   "hub": "service-areas",
+   "title": "Roof Repairs Durbanville | Plinth Renovations",
+   "meta": "Roof repairs in Durbanville for broken tiles, valleys, flashings and leaks. What to check first, what needs approval, and a free written estimate.",
+   "h1": "Roof Repairs Durbanville",
+   "h2": [
+    "What to tell a roofer first",
+    "Before you repair a Durbanville roof",
+    "What we can quote for",
+    "What changes the price"
+   ],
+   "word_target": 420,
+   "compact": false,
+   "done": false,
+   "content_notes": "DRAFT, not published. Waiting for facts from the roofing team. Remove draft to publish.",
+   "image": "roof-tiles-close-up.jpg",
+   "image_alt": "Orange clay-tiled roofs with ridge tiles against a blue sky",
+   "gallery": [],
+   "draft": true
   },
   {
    "key": "waterproofing-somerset-west",
@@ -702,123 +725,13 @@
    "content_notes": "Was orphaned. Footer link fixes it in Task 11."
   },
   {
-   "url": "/home-renovations-in-bellville",
-   "key": "area-bellville",
-   "keyword": null,
-   "compact": false,
-   "h1": "Home Renovations in Bellville",
-   "title": "Home Renovations in Bellville | Plinth Renovations",
-   "meta": "Renovations, waterproofing and repairs in Bellville. Older family homes, flat-roof additions and extensions joined badly. Free written estimate.",
-   "cat1": "Service Area",
-   "cat2": "Coverage page",
-   "hub": "service-areas",
-   "word_target": 380,
-   "image": "renovated-home-exterior-cape-town.jpg",
-   "image_alt": "Renovated Cape Town home exterior with new paving, planting and a covered entrance",
-   "page_type": "coverage",
-   "note": "No measured keyword. Coverage page: the building activity is real even where Google reports no search volume.",
-   "gallery": [
-    "room-stripped-before-renovation.jpg",
-    "room-shell-plastered-walls.jpg",
-    "house-scaffolding-exterior.jpg"
-   ]
-  },
-  {
-   "url": "/home-renovations-in-brackenfell",
-   "key": "area-brackenfell",
-   "keyword": null,
-   "compact": false,
-   "h1": "Home Renovations in Brackenfell",
-   "title": "Home Renovations in Brackenfell | Plinth Renovations",
-   "meta": "Renovations and waterproofing in Brackenfell. Double-storey homes, boundary walls and wind-driven rain on exposed plots. Free written estimate.",
-   "cat1": "Service Area",
-   "cat2": "Coverage page",
-   "hub": "service-areas",
-   "word_target": 380,
-   "image": "glass-roof-patio-extension-cape-town.jpg",
-   "image_alt": "Timber frame and glass roof being fitted over a paved patio, with installers on the frame",
-   "page_type": "coverage",
-   "note": "No measured keyword. Coverage page: the building activity is real even where Google reports no search volume.",
-   "gallery": [
-    "extension-timber-frame.jpg",
-    "extension-blockwork-frame.jpg",
-    "house-scaffolding-exterior.jpg"
-   ]
-  },
-  {
-   "url": "/home-renovations-in-parow",
-   "key": "area-parow",
-   "keyword": null,
-   "compact": false,
-   "h1": "Home Renovations in Parow",
-   "title": "Home Renovations in Parow | Plinth Renovations",
-   "meta": "Renovations, damp repairs and plastering in Parow. Older homes with pressed ceilings, timber floors and backyard structures. Free written estimate.",
-   "cat1": "Service Area",
-   "cat2": "Coverage page",
-   "hub": "service-areas",
-   "word_target": 380,
-   "image": "renovation-strip-out-cape-town.jpg",
-   "image_alt": "Room stripped back during a renovation, with a new bulkhead formed and services exposed",
-   "page_type": "coverage",
-   "note": "No measured keyword. Coverage page: the building activity is real even where Google reports no search volume.",
-   "gallery": [
-    "room-stripped-before-renovation.jpg",
-    "plaster-skim-texture-wall.jpg",
-    "cracked-plaster-wall.jpg"
-   ]
-  },
-  {
-   "url": "/home-renovations-in-table-view",
-   "key": "area-table-view",
-   "keyword": null,
-   "compact": false,
-   "h1": "Home Renovations in Table View",
-   "title": "Home Renovations in Table View | Plinth Renovations",
-   "meta": "Renovations and waterproofing in Table View. Salt air, flat roofs and balconies, sandy soil. Coastal detailing done properly. Free written estimate.",
-   "cat1": "Service Area",
-   "cat2": "Coverage page",
-   "hub": "service-areas",
-   "word_target": 380,
-   "image": "glass-corridor-ceiling-cape-town.jpg",
-   "image_alt": "Corridor with floor-to-ceiling glazing and a finished ceiling detail",
-   "page_type": "coverage",
-   "note": "No measured keyword. Coverage page: the building activity is real even where Google reports no search volume.",
-   "gallery": [
-    "bathroom-vanity-shower-tiled.jpg",
-    "bathroom-shower-tiling-progress.jpg",
-    "tiler-laying-floor-tiles.jpg"
-   ]
-  },
-  {
-   "url": "/home-renovations-in-southern-suburbs",
-   "key": "area-southern-suburbs",
-   "keyword": null,
-   "compact": false,
-   "h1": "Home Renovations in the Southern Suburbs",
-   "title": "Home Renovations in the Southern Suburbs | Plinth",
-   "meta": "Renovations and waterproofing in Cape Town's southern suburbs. Older homes, pitched roofs, cellars and winter rain against the mountain.",
-   "cat1": "Service Area",
-   "cat2": "Coverage page",
-   "hub": "service-areas",
-   "word_target": 380,
-   "image": "corridor-cove-lighting-cape-town.jpg",
-   "image_alt": "Corridor with LED cove lighting set into a painted ceiling",
-   "page_type": "coverage",
-   "note": "No measured keyword. Coverage page: the building activity is real even where Google reports no search volume.",
-   "gallery": [
-    "ceiling-plastering-on-ladder.jpg",
-    "plaster-skim-texture-wall.jpg",
-    "plastering-trowel-on-wall.jpg"
-   ]
-  },
-  {
    "url": "/home-renovations-in-durbanville",
    "key": "area-durbanville",
    "keyword": null,
    "compact": false,
    "h1": "Home Renovations in Durbanville",
    "title": "Home Renovations in Durbanville | Plinth Renovations",
-   "meta": "Renovations and waterproofing in Durbanville. Older town-centre homes and newer estates, clay soils and large plots. Free written estimate.",
+   "meta": "Renovations and waterproofing in Durbanville. What to check in older homes and in estates before you plan. Free written estimate.",
    "cat1": "Service Area",
    "cat2": "Coverage page",
    "hub": "service-areas",
@@ -831,28 +744,6 @@
     "kitchen-stone-island-finished.jpg",
     "kitchen-appliances-fitted.jpg",
     "painting-interior-roller.jpg"
-   ]
-  },
-  {
-   "url": "/home-renovations-in-somerset-west",
-   "key": "area-somerset-west",
-   "keyword": null,
-   "compact": false,
-   "h1": "Home Renovations in Somerset West",
-   "title": "Home Renovations in Somerset West | Plinth Renovations",
-   "meta": "Renovations and waterproofing in Somerset West. Older homes on large plots against the Helderberg, wind and mountain runoff.",
-   "cat1": "Service Area",
-   "cat2": "Coverage page",
-   "hub": "service-areas",
-   "word_target": 380,
-   "image": "kitchen-timber-ceiling-cape-town.jpg",
-   "image_alt": "Kitchen with a timber ceiling, pendant lights and stone worktops",
-   "page_type": "coverage",
-   "note": "No measured keyword. Coverage page: the building activity is real even where Google reports no search volume.",
-   "gallery": [
-    "house-scaffolding-exterior.jpg",
-    "extension-blockwork-frame.jpg",
-    "bathroom-freestanding-bath.jpg"
    ]
   }
  ],

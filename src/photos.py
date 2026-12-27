@@ -55,13 +55,8 @@ PHOTOS = [
         "caption": "Bulkhead meeting concrete, before skim",
         "service": "plastering",
     },
-    {
-        "src": "IMG-20260902-WA0015.jpg",
-        "file": "conduit-first-fix-wall-cape-town.jpg",
-        "alt": "Wall marked out and chased for first-fix conduit before plastering",
-        "caption": "Wall set out for first-fix conduit",
-        "service": "plastering",
-    },
+    # IMG-20260902-WA0015.jpg was removed on 2026-12-27: it has another firm's name and
+    # phone number printed on it, and it showed a ceiling, not the conduit it was captioned as.
     {
         "src": "IMG-20260902-WA0013.jpg",
         "file": "renovation-strip-out-cape-town.jpg",

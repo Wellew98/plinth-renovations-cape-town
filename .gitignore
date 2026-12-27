@@ -9,3 +9,6 @@ node_modules/
 
 # local archive mirrors are not site source
 _archive/
+
+# pages held back from the site; render.py writes them here
+drafts/

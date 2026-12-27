@@ -45,9 +45,15 @@ def _compact_services():
     return out
 
 
-SERVICES = _compact_services()
+_ALL_SERVICES = _compact_services()
+# "draft": true in seo-layout.json keeps a page out of site-output, the sitemap and
+# every link. It renders to drafts/ so it can be read before anyone publishes it.
+SERVICES = [s for s in _ALL_SERVICES if not SPEC[s["key"]].get("draft")]
+DRAFTS = [s for s in _ALL_SERVICES if SPEC[s["key"]].get("draft")]
 
-AREA_PAGES = json.loads((SRC / "content-areas.json").read_text(encoding="utf-8"))["areas"]
+_AREAS_FILE = json.loads((SRC / "content-areas.json").read_text(encoding="utf-8"))
+AREA_PAGES = _AREAS_FILE["areas"]
+MERGED_AREAS = _AREAS_FILE["merged"]
 AREAS = content["areas"]          # legacy area feed, redirects only
 HOME = content["home"]
 SITE = content["site"]
@@ -69,6 +75,7 @@ PHOTO_KEY = {
     "waterproofing-southern-suburbs": "waterproofing",
     "painting": "painting",
     "painters-durbanville": "painting",
+    "roof-repairs-durbanville": "waterproofing",
     "plastering": "plastering",
     "tiling": "plastering",
     "kitchens": "kitchen-renovations",
@@ -78,6 +85,7 @@ PHOTO_KEY = {
 AREA_KEYS = [s["key"] for s in SPEC.values() if s.get("hub") == "service-areas"]
 
 TAG_OVERRIDE = {
+    "roof-repairs-durbanville": "Repairs",
     "roof-waterproofing": "Weatherproofing",
     "roof-repairs": "Repairs",
     "leaking-ceiling-repair": "Water damage",
@@ -89,6 +97,7 @@ TAG_OVERRIDE = {
 }
 
 ICON_OVERRIDE = {
+    "roof-repairs-durbanville": "water",
     "roof-waterproofing": "water",
     "roof-repairs": "water",
     "leaking-ceiling-repair": "damp",
@@ -142,8 +151,8 @@ FLOW = [
 
 WHY_COPY = (
     "<p>We are <strong>Plinth Renovations and Construction</strong>, based in "
-    f"{CITY.split(',')[0]}, Cape Town. After years working on homes across the Northern "
-    "Suburbs and the greater city, we build for what most contractors underestimate: this climate.</p>"
+    f"{CITY.split(',')[0]}, Cape Town. We plan every job around the thing that is hardest on a "
+    "house here: the climate.</p>"
     "<p>At the foot of Table Mountain your home takes a unique beating. Atlantic salt air "
     "corrodes fixtures and fasteners. The summer Cape Doctor drives dust and UV into paint and "
     "timber. Winter brings sideways rain that finds every failed seal, flat roof and cracked "
@@ -153,6 +162,11 @@ WHY_COPY = (
     "waterproofing for parapets and flat roofs, mould-resistant prep, and honest advice on where "
     "to spend and where to save.</p>"
 )
+
+# The gallery mixes the team's work from before Plinth with reference images, and
+# nobody has labelled which is which yet. Say so wherever photos could read as jobs.
+PHOTO_NOTE = ("Some photos show work our team did before Plinth and others are reference images. "
+              "They are not a record of completed Plinth projects.")
 
 PAGE_REGISTRY = []  # (slug, title, description, priority)
 
@@ -199,7 +213,7 @@ def page(slug, title, description, body, schema=None, crumbs=None):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261103b">
-<link rel="stylesheet" href="extra.css?v=20261111a">
+<link rel="stylesheet" href="extra.css?v=20261227a">
 <noscript><style>.reveal{{opacity:1;transform:none}}</style></noscript>
 <link rel="icon" href="logo.jpg">
 {bc}
@@ -333,12 +347,11 @@ def build_home():
         photos.by_file("home-extension-under-construction-cape-town.jpg"),
     ]
     body += section(
-        head("04", "In the field", "What the work actually looks like",
-             "Stripped out, opened up, made good and finished: the stages of a renovation "
-             "that most contractors never photograph.")
+        head("04", "Stages", "What a renovation looks like at each stage",
+             "Stripped out, opened up, made good and finished. " + PHOTO_NOTE)
         + gallery(home_gallery)
         + '<div class="center-cta"><a class="chip" href="/our-work">'
-          "See more of the work &rarr;</a></div>",
+          "See more photos &rarr;</a></div>",
     )
 
     area_cards = [
@@ -370,7 +383,7 @@ def build_home():
 def build_services():
     cards = [
         card(s["tag"], s["name"], s["teaser"], f'/{s["slug"]}', icon=s["icon"])
-        for s in SERVICES
+        for s in SERVICES if s["hub"] != "service-areas"
     ]
     cards.append(card("Not sure", "Not sure what it needs?",
                       "Send photos and we will tell you which of these applies, and what it "
@@ -393,6 +406,13 @@ def build_services():
         "extensions across Cape Town. Free written estimates, fixed prices.", body,
         crumbs=[("Services", "/services")],
     )
+
+
+def guide_item(item):
+    """One piece of sourced advice: heading, plain text, link to where it was checked."""
+    src = item.get("source")
+    link = (f' <a href="{escape(src[1])}" target="_blank" rel="noopener">{escape(src[0])}</a>.' if src else "")
+    return f'<h3>{escape(item["title"])}</h3><p>{escape(item["text"])}{link}</p>'
 
 
 def build_service(svc):
@@ -442,6 +462,13 @@ def build_service(svc):
         alts = dict(LIBRARY)
         items = [{"file": n, "alt": alts.get(n, ""), "caption": ""} for n in strip]
         body += section('<div class="reveal">' + gallery(items, layout="strip") + "</div>", cls="ghost strip-tight")
+    guide = svc.get("guide")
+    if guide:
+        body += section(
+            head(n(), guide["label"], guide["heading"], guide["intro"])
+            + '<div class="prose reveal">' + "".join(guide_item(i) for i in guide["items"]) + "</div>"
+        )
+    is_area = svc["hub"] == "service-areas"
     body += section(head(n(), "What it covers", svc["detail_heading"], svc["detail_intro"]) + grid(sub_cards),
         cls="ghost")
     deep = svc.get("deep")
@@ -454,7 +481,7 @@ def build_service(svc):
             + ('<div class="reveal">' + ticks(deep["signs"]) + "</div>" if deep.get("signs") else "")
         )
     body += section(head(n(), "Cost", cost["heading"]) + cost_html + cta_band(
-        f'Get a written {svc["name"].lower()} estimate', svc["cta_subtext"]), cls="cream")
+        "Get a written estimate" if is_area else f'Get a written {svc["name"].lower()} estimate', svc["cta_subtext"]), cls="cream")
     body += section(
         head(n(), "How It Works", svc["process"]["heading"]) + steps(
             [(s["step"], s["detail"]) for s in svc["process"]["steps"]])
@@ -472,7 +499,8 @@ def build_service(svc):
         f'<a class="chip" href="/{a["slug"]}">{escape(a["name"])}</a>' for a in others
     )
     body += section(
-        head(n(), "Where we work", f'{svc["name"]} across Cape Town',
+        head(n(), "Where we work",
+             "Other areas and services" if is_area else f'{svc["name"]} across Cape Town',
              "We are based in Goodwood and cover Cape Town within about 25km.")
         + f'<div class="chips reveal">{area_links}'
         + '<a class="chip" href="/service-areas">All service areas</a>'
@@ -512,7 +540,7 @@ def build_solutions():
     )
     body += section(
         head("01", "Problems", "Three ways a water problem shows up",
-             "Almost every call we get starts with one of these.") + grid(cards)
+             "Start with the one that looks most like yours.") + grid(cards)
     )
     body += section(
         head("02", "Not listed", "If none of these fit",
@@ -587,7 +615,7 @@ def build_coverage_area(a):
         img["alt"] = spec["image_alt"]
         img["caption"] = spec["image_alt"]
     body += section(
-        head("01", "The area", f'{a["area"]}, as we find it', "")
+        head("01", "The area", f'Renovating in {a["area"]}', "")
         + f'<div class="reveal prose">{paras}</div>'
         + f'<div style="margin-top:26px">{gallery([{k: v for k, v in img.items() if k != "caption"}], layout="single")}</div>'
     )
@@ -603,8 +631,8 @@ def build_coverage_area(a):
         cls="ghost",
     )
     body += section(
-        head("03", "What fails here", f"The {a['area']} problems we get called for",
-             "These come up more often in this area than in the city as a whole.")
+        head("03", "What to check", f"What to check in a {a['area']} house",
+             "Look at these before you plan the finishes.")
         + f'<div class="reveal"><ul class="checks">{probs}</ul></div>'
     )
     body += section(
@@ -626,14 +654,19 @@ def build_areas_index():
              link_label="See this area", icon=None)
         for a in SERVICES if a["hub"] == "service-areas"
     ] + [
-        card("Local area", a["area"], a["intro"].split(". ")[0] + ".", f'/{a["slug"]}',
+        card("Local area", a["h1"], a["intro"].split(". ")[0] + ".", f'/{a["slug"]}',
              link_label=f'{a["area"]}', icon=None)
         for a in AREA_PAGES
+    ]
+    # Six suburb pages were folded in here on 2026-12-27; see _redirects.
+    merged = [
+        card("Local area", m["area"], m["text"], m["link"], link_label=m["link_label"], icon=None)
+        for m in MERGED_AREAS
     ]
     nearby = [
         "Goodwood", "Richmond Estate", "Monte Vista", "Edgemead", "Bothasig",
         "Milnerton", "Century City", "Plattekloof", "Kuils River", "Bloubergstrand",
-        "Stellenbosch", "Gordon's Bay", "Strand", "Kuils River",
+        "Stellenbosch", "Gordon's Bay", "Strand",
     ]
     body = page_hero(
         "Service Areas", "Where Plinth Works in Cape Town",
@@ -642,12 +675,17 @@ def build_areas_index():
         kicker="Goodwood based · Cape Town wide",
     )
     body += section(
-        head("01", "Areas", "Suburbs we work in most", "The areas below have their own page because "
-             "the work there has its own problems, from coastal salt to 1970s plaster.") + grid(cards)
+        head("01", "Areas", "Areas with their own page", "Start here if your suburb is listed.") + grid(cards)
     )
     body += section(
-        head("02", "Coverage", "The rest of our service area",
-             "These suburbs have no page of their own yet. We work in them regularly, so ask.")
+        head("02", "More suburbs", "What to check in your suburb",
+             "General advice to help you describe the problem. The link goes to the service that usually fits.")
+        + grid(merged),
+        cls="ghost",
+    )
+    body += section(
+        head("03", "Coverage", "The rest of our service area",
+             "We cover these suburbs too. The ones furthest from Goodwood are by arrangement.")
         + '<div class="reveal"><p class="sub">' + " · ".join(nearby) + "</p></div>"
         + cta_band("Check whether we cover your street", "One call is faster than a form."),
         cls="sage",
@@ -694,8 +732,7 @@ def build_about():
         cls="blueprint",
     )
     body += section(
-        head("02", "Our work", "What the work actually looks like",
-             "Finished rooms and the stages that get you there.")
+        head("02", "Photos", "The kind of work we take on", PHOTO_NOTE)
         + gallery([photos.by_file("kitchen-renovation-cape-town.jpg"),
                    photos.by_file("bathroom-renovation-cape-town.jpg"),
                    photos.by_file("renovated-home-exterior-cape-town.jpg")])
@@ -715,11 +752,11 @@ def build_about():
 def build_work():
     body = page_hero(
         "Gallery", "Renovation work in Cape Town",
-        "Kitchens, bathrooms, ceilings and extensions, plus the stages most "
-        "contractors never photograph.", kicker="Strip-out to finish",
+        "Kitchens, bathrooms, ceilings and extensions, from strip-out to finish. " + PHOTO_NOTE,
+        kicker="Strip-out to finish",
     )
     body += section(
-        head("01", "Gallery", "The work, stage by stage",
+        head("01", "Gallery", "Renovation stages in photos",
              "Finished rooms and work in progress, in the order a job actually runs: stripped out, "
              "framed, plastered, finished.")
         + gallery(photos.PHOTOS + [photos.HERO], eager=3)
@@ -727,9 +764,9 @@ def build_work():
                    "Send photos of the space and you will get a written estimate, free.")
     )
     return page(
-        "our-work", "Our Work | Plinth Renovations, Cape Town",
-        "Kitchens, bathrooms, ceilings and extensions built by Plinth Renovations in Cape Town, "
-        "photographed on site.", body, crumbs=[("Our Work", "/our-work")],
+        "our-work", "Renovation Photos | Plinth Renovations, Cape Town",
+        "Photos of kitchens, bathrooms, ceilings and extensions at each stage of a renovation, "
+        "from strip-out to finish.", body, crumbs=[("Our Work", "/our-work")],
     )
 
 
@@ -824,16 +861,16 @@ def build_faq():
          "Table View, Brackenfell and the Southern Suburbs. Stellenbosch and Somerset West by "
          "arrangement for larger renovations."),
         ("Do you do small jobs?",
-         "Yes. A leaking parapet, one bathroom or a repaint is normal work for us. Small jobs are "
+         "Yes. We take on a leaking parapet, one bathroom or a repaint. Small jobs are "
          "usually quoted flat-rate after photos or a short visit."),
         ("Can you work while we live in the house?",
-         "Yes, most renovations are done with the family in place. We seal off work areas, tidy "
+         "Usually yes. We seal off work areas, tidy "
          "daily and keep water and power interruptions to agreed windows."),
     ]
     body = page_hero("FAQ", "Cape Town Renovation FAQ",
                      "Straight answers about cost, areas, timelines and how we work.", kicker="Questions")
     body += section(
-        head("01", "FAQ", "The questions we get asked most") + faq(items)
+        head("01", "FAQ", "Cost, areas, timing and how we work") + faq(items)
         + cta_band("Still unsure?", "Call and describe the problem. We will tell you what it needs."),
     )
     schema = {
@@ -940,7 +977,9 @@ def copy_assets():
             "/home-extensions            /home-renovations-cape-town        301",
             "/home-extensions.html       /home-renovations-cape-town        301",
             "",
-            "# retired area pages",
+            "# suburb pages folded into the areas hub, 2026-12-27",
+            *[f"/{m['old_slug']}{ext}  /service-areas  301"
+              for m in MERGED_AREAS for ext in ("", ".html")],
             "",
         ]),
         encoding="utf-8",
@@ -1042,7 +1081,7 @@ def main():
          "An estimate becomes binding only when it is issued in writing, accepted by you, and the "
          "scope is agreed by both sides. Site conditions found after work starts may change scope, "
          "and changes are agreed in writing before they are carried out.",
-         "All photographs on this site show work by Plinth Renovations and Construction."]), "0.2"))
+         "Photographs on this site illustrate types of work. " + PHOTO_NOTE]), "0.2"))
     pages.append(("disclaimer", build_simple(
         "disclaimer", "Disclaimer", "Disclaimer | Plinth Renovations",
         "Guidance on this site is general information, not a diagnosis of your property.",
@@ -1073,6 +1112,15 @@ def main():
             img_map[slug] = pics
     write_sitemap([(s, p) for s, _, p in pages if s not in ("404", "thank-you")], img_map)
     write_headers()
+    for svc in DRAFTS:
+        folder = ROOT / "drafts"
+        folder.mkdir(exist_ok=True)
+        html = build_service(svc).replace('href="styles.css', 'href="../site-output/styles.css') \
+            .replace('href="extra.css', 'href="../site-output/extra.css') \
+            .replace('src="images/', 'src="../site-output/images/').replace('"logo.jpg"', '"../site-output/logo.jpg"') \
+            .replace('src="script.js"', 'src="../site-output/script.js"') \
+            .replace("</head>", '<meta name="robots" content="noindex">\n</head>')
+        (folder / f'{svc["slug"]}.html').write_text(html, encoding="utf-8")
     print(f"built {len(pages)} pages")
 
 

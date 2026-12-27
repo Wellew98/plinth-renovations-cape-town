@@ -94,7 +94,8 @@ def out_path(url):
 
 def main():
     layout = json.loads(LAYOUT.read_text(encoding="utf-8"))
-    pages = layout["pages"]
+    # drafts render to drafts/, so one found in site-output is reported as a stray page
+    pages = [s for s in layout["pages"] if not s.get("draft")]
     fails = defaultdict(list)
     parsed = {}
     fallback_titles = defaultdict(list)

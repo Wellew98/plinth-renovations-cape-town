@@ -32,7 +32,7 @@ NAV = [
     ("/", "Home"),
     ("/services", "Services"),
     ("/solutions", "Solutions"),
-    ("/our-work", "Our Work"),
+    ("/our-work", "Photos"),
     ("/service-areas", "Areas"),
     ("/about", "About"),
     ("/faq", "FAQ"),
@@ -242,12 +242,12 @@ def footer():
         ("/services", "All Services"),
     ]
     areas = [
-        ("/home-renovations-in-durbanville", "Durbanville"),
-        ("/home-renovations-in-bellville", "Bellville"),
-        ("/home-renovations-in-parow", "Parow"),
-        ("/home-renovations-in-table-view", "Table View"),
-        ("/home-renovations-in-brackenfell", "Brackenfell"),
-        ("/home-renovations-in-southern-suburbs", "Southern Suburbs"),
+        ("/home-renovations-in-durbanville", "Renovations Durbanville"),
+        ("/painters-durbanville", "Painters Durbanville"),
+        ("/waterproofing-durbanville", "Waterproofing Durbanville"),
+        ("/waterproofing-somerset-west", "Somerset West"),
+        ("/waterproofing-southern-suburbs", "Southern Suburbs"),
+        ("/service-areas", "All areas"),
     ]
     resources = [
         ("/service-areas", "Service Areas"),
