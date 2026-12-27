@@ -15,8 +15,8 @@ search looks like; the alts say what is visible in the frame.
 HERO = {
     "src": "IMG-20260903-WA0034.jpg",
     "file": "renovated-home-exterior-cape-town.jpg",
-    "alt": "Renovated Cape Town home exterior with new paving, planting and a covered entrance",
-    "caption": "Finished exterior, paving and entrance",
+    "alt": "White plastered house with a pitched roof and a paved driveway",
+    "caption": "White plastered house, paved driveway",
 }
 
 PHOTOS = [
@@ -37,15 +37,15 @@ PHOTOS = [
     {
         "src": "IMG-20260903-WA0028.jpg",
         "file": "glass-roof-patio-extension-cape-town.jpg",
-        "alt": "Timber frame and glass roof being fitted over a paved patio, with installers on the frame",
-        "caption": "Glass roof patio extension, frame going up",
+        "alt": "Timber frame over a paved courtyard, with two men looking on",
+        "caption": "Timber patio frame going up",
         "service": "home-extensions",
     },
     {
         "src": "IMG-20260902-WA0018.jpg",
         "file": "interior-renovation-in-progress-cape-town.jpg",
-        "alt": "Worker plastering an interior wall during a fit-out, with a ladder and tools on site",
-        "caption": "Interior fit-out in progress",
+        "alt": "Three workers in a large hall with tall lit wall recesses, one on a ladder",
+        "caption": "Large hall, wall recesses being finished",
         "service": "home-renovations",
     },
     {
@@ -55,20 +55,28 @@ PHOTOS = [
         "caption": "Bulkhead meeting concrete, before skim",
         "service": "plastering",
     },
-    # IMG-20260902-WA0015.jpg was removed on 2026-12-27: it has another firm's name and
-    # phone number printed on it, and it showed a ceiling, not the conduit it was captioned as.
+    {
+        # Confirmed as the team's own photo on 2026-12-27. The strip with a printed
+        # name and phone number is cropped off.
+        "src": "IMG-20260902-WA0015.jpg",
+        "file": "curved-ceiling-led-strip.jpg",
+        "alt": "Passage ceiling with a curved bulkhead, downlights and a red LED strip",
+        "caption": "Curved passage ceiling with LED strip",
+        "crop": (0, 0, 1, 0.92),
+        "service": "plastering",
+    },
     {
         "src": "IMG-20260902-WA0013.jpg",
-        "file": "renovation-strip-out-cape-town.jpg",
-        "alt": "Room stripped back during a renovation, with a new bulkhead formed and services exposed",
-        "caption": "Stripped back before the new work",
+        "file": "feature-ceiling-being-built.jpg",
+        "alt": "Room with a stepped feature ceiling being built, a worker on a ladder and materials on the floor",
+        "caption": "Feature ceiling being built",
         "service": "painting",
     },
     {
         "src": "IMG-20260902-WA0005.jpg",
-        "file": "home-extension-under-construction-cape-town.jpg",
-        "alt": "New build with a concrete slab poured and the timber roof structure going up",
-        "caption": "Extension shell, slab and roof structure",
+        "file": "covered-patio-under-construction.jpg",
+        "alt": "Covered concrete patio on a building site, with new ceiling boards overhead",
+        "caption": "Covered patio, ceiling boards up",
         "service": "home-extensions",
     },
     {
@@ -80,30 +88,30 @@ PHOTOS = [
     },
     {
         "src": "IMG-20260902-WA0010.jpg",
-        "file": "exposed-roof-trusses-cape-town.jpg",
-        "alt": "Exposed timber roof trusses and ceiling brandering seen from below",
-        "caption": "Roof trusses and brandering from below",
+        "file": "ceiling-grid-under-concrete-slab.jpg",
+        "alt": "Metal and timber ceiling grid fixed under a concrete slab",
+        "caption": "Ceiling grid under a concrete slab",
         "service": "waterproofing",
     },
     {
         "src": "IMG-20260902-WA0011.jpg",
-        "file": "cornice-plastering-cape-town.jpg",
-        "alt": "Plasterer working a cornice detail from a step ladder",
-        "caption": "Cornice detail being plastered",
+        "file": "stepped-ceiling-before-paint.jpg",
+        "alt": "Room with a stepped feature ceiling before painting, with a worker at the window",
+        "caption": "Stepped ceiling before paint",
         "service": "plastering",
     },
     {
         "src": "IMG-20260902-WA0014.jpg",
-        "file": "ceiling-opened-for-repair-cape-town.jpg",
-        "alt": "Ceiling opened up with services and ducting exposed during a repair",
-        "caption": "Ceiling opened to reach the services",
+        "file": "ceiling-grid-before-boards.jpg",
+        "alt": "New metal ceiling grid under a concrete slab before the boards go on",
+        "caption": "Ceiling grid before the boards go on",
         "service": "waterproofing",
     },
     {
         "src": "IMG-20260902-WA0016.jpg",
         "file": "recessed-ceiling-led-lighting-cape-town.jpg",
-        "alt": "Recessed ceiling with LED cove lighting after painting and finishing",
-        "caption": "Recessed ceiling and LED cove",
+        "alt": "Finished feature ceiling with LED strips, downlights and a ring light",
+        "caption": "Feature ceiling with LED strips",
         "service": "painting",
     },
     {
@@ -116,43 +124,39 @@ PHOTOS = [
     {
         "src": "IMG-20260902-WA0019.jpg",
         "file": "glass-corridor-ceiling-cape-town.jpg",
-        "alt": "Corridor with floor-to-ceiling glazing and a finished ceiling detail",
-        "caption": "Corridor glazing and ceiling",
+        "alt": "Long corridor with lit ceiling recesses and a glass wall",
+        "caption": "Corridor ceiling, close to finished",
+        "crop": (0, 0, 1, 0.92),
         "service": "painting",
     },
     {
         "src": "IMG-20260902-WA0021.jpg",
         "file": "corridor-ceiling-lighting-cape-town.jpg",
-        "alt": "Corridor ceiling with LED cove lighting and painted bulkheads",
-        "caption": "Corridor ceiling and cove lighting",
+        "alt": "Large corridor with lit ceiling recesses, a glass wall and two workers in hard hats",
+        "caption": "Corridor ceiling, work in progress",
         "service": "painting",
     },
-    {
-        "src": "IMG-20260902-WA0007.jpg",
-        "file": "corridor-cove-lighting-cape-town.jpg",
-        "alt": "Corridor with LED cove lighting set into a painted ceiling",
-        "caption": "Cove lighting in a painted ceiling",
-        "service": "painting",
-    },
+    # IMG-20260902-WA0007.jpg left out: a phone screenshot of the WA0021 corridor photo above.
     {
         "src": "IMG-20260902-WA0012.jpg",
-        "file": "timber-slatted-corridor-cape-town.jpg",
-        "alt": "Corridor with a slatted timber feature wall and recessed lighting",
-        "caption": "Slatted timber feature wall",
+        "file": "kitchen-stepped-ceiling.jpg",
+        "alt": "Kitchen with a stepped white ceiling panel, downlights and pendant lights",
+        "caption": "Kitchen with a stepped ceiling",
+        "crop": (0, 0.115, 1, 0.86),
         "service": "home-renovations",
     },
     {
         "src": "IMG-20260902-WA0006.jpg",
         "file": "boardroom-fitout-cape-town.jpg",
-        "alt": "Boardroom fit-out with a slatted timber wall and glass partitioning",
-        "caption": "Boardroom fit-out, timber and glass",
+        "alt": "Boardroom with a slatted ceiling feature, a long table and wrapped chairs",
+        "caption": "Boardroom before handover",
         "service": "home-renovations",
     },
     {
         "src": "IMG-20260903-WA0030.jpg",
-        "file": "stone-vanity-bathroom-cape-town.jpg",
-        "alt": "Timber vanity with a stone counter and mirror in a finished bathroom",
-        "caption": "Timber vanity, stone counter",
+        "file": "kitchen-units-led-strip.jpg",
+        "alt": "Long timber kitchen units with LED strips underneath and one drawer front still to fit",
+        "caption": "Kitchen units, one drawer front to go",
         "service": "tiling",
     },
     {

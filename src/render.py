@@ -213,7 +213,7 @@ def page(slug, title, description, body, schema=None, crumbs=None):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261103b">
-<link rel="stylesheet" href="extra.css?v=20261227a">
+<link rel="stylesheet" href="extra.css?v=20261227b">
 <noscript><style>.reveal{{opacity:1;transform:none}}</style></noscript>
 <link rel="icon" href="logo.jpg">
 {bc}
@@ -316,7 +316,6 @@ def build_home():
         ["Quality Workmanship", "Reliable Service", "Timeless Finishes"],
         '<a class="btn btn-gold" href="/estimate">Get a Free Estimate</a>'
         f'<a class="btn btn-ghost" href="tel:{TEL}">{PHONE}</a>',
-        video="hero-video.mp4",
     )
     body += section(
         head("01", "What We Do", "Renovation and Waterproofing Services in Cape Town", HOME["services_intro"])
@@ -344,11 +343,11 @@ def build_home():
         photos.by_file("glass-roof-patio-extension-cape-town.jpg"),
         photos.by_file("plasterboard-bulkhead-ceiling-cape-town.jpg"),
         photos.by_file("interior-renovation-in-progress-cape-town.jpg"),
-        photos.by_file("home-extension-under-construction-cape-town.jpg"),
+        photos.by_file("covered-patio-under-construction.jpg"),
     ]
     body += section(
-        head("04", "Stages", "What a renovation looks like at each stage",
-             "Stripped out, opened up, made good and finished. " + PHOTO_NOTE)
+        head("04", "Stages", "Finished rooms and work in progress",
+             "Finished rooms next to work still in progress. " + PHOTO_NOTE)
         + gallery(home_gallery)
         + '<div class="center-cta"><a class="chip" href="/our-work">'
           "See more photos &rarr;</a></div>",
@@ -752,21 +751,20 @@ def build_about():
 def build_work():
     body = page_hero(
         "Gallery", "Renovation work in Cape Town",
-        "Kitchens, bathrooms, ceilings and extensions, from strip-out to finish. " + PHOTO_NOTE,
-        kicker="Strip-out to finish",
+        "Kitchens, ceilings, a bathroom and a patio, some finished and some in progress. " + PHOTO_NOTE,
+        kicker="Finished and in progress",
     )
     body += section(
-        head("01", "Gallery", "Renovation stages in photos",
-             "Finished rooms and work in progress, in the order a job actually runs: stripped out, "
-             "framed, plastered, finished.")
+        head("01", "Gallery", "Finished rooms and work in progress",
+             "Each caption says what the photo shows.")
         + gallery(photos.PHOTOS + [photos.HERO], eager=3)
         + cta_band("Want your home done like this?",
                    "Send photos of the space and you will get a written estimate, free.")
     )
     return page(
         "our-work", "Renovation Photos | Plinth Renovations, Cape Town",
-        "Photos of kitchens, bathrooms, ceilings and extensions at each stage of a renovation, "
-        "from strip-out to finish.", body, crumbs=[("Our Work", "/our-work")],
+        "Photos of kitchens, ceilings, a bathroom and a patio, both finished rooms and work "
+        "still in progress.", body, crumbs=[("Our Work", "/our-work")],
     )
 
 
@@ -985,8 +983,6 @@ def copy_assets():
         encoding="utf-8",
     )
 
-    vid = SRC / "assets" / "hero-video.mp4"
-    shutil.copyfile(vid if vid.exists() else ORIG / "hero-video.mp4", OUT / "hero-video.mp4")
     # only the photos this build actually points at
     img_names = ([photos.HERO["file"]] + [ph["file"] for ph in photos.PHOTOS]
                  + [ph["file"] for ph in photos.STOCK] + [name for name, _ in LIBRARY]

@@ -95,6 +95,9 @@ for ph in STOCK:
         print("missing stock:", ph["src"])
         continue
     im = Image.open(src).convert("RGB")
+    if ph.get("crop"):
+        x0, y0, x1, y1 = ph["crop"]
+        im = im.crop((int(x0 * im.width), int(y0 * im.height), int(x1 * im.width), int(y1 * im.height)))
     im.thumbnail((1600, 1600), Image.LANCZOS)
     im.save(OUT / ph["file"], "JPEG", quality=82, optimize=True, progressive=True)
 
