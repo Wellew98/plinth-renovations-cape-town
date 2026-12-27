@@ -213,7 +213,7 @@ def page(slug, title, description, body, schema=None, crumbs=None):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261103b">
-<link rel="stylesheet" href="extra.css?v=20261227b">
+<link rel="stylesheet" href="extra.css?v=20261227c">
 <noscript><style>.reveal{{opacity:1;transform:none}}</style></noscript>
 <link rel="icon" href="logo.jpg">
 {bc}
@@ -316,6 +316,7 @@ def build_home():
         ["Quality Workmanship", "Reliable Service", "Timeless Finishes"],
         '<a class="btn btn-gold" href="/estimate">Get a Free Estimate</a>'
         f'<a class="btn btn-ghost" href="tel:{TEL}">{PHONE}</a>',
+        video="hero-video.mp4",
     )
     body += section(
         head("01", "What We Do", "Renovation and Waterproofing Services in Cape Town", HOME["services_intro"])
@@ -986,6 +987,8 @@ def copy_assets():
         encoding="utf-8",
     )
 
+    # AI-made clip, kept at the owner's request: never caption it as Plinth's work
+    shutil.copyfile(SRC / "assets" / "hero-video.mp4", OUT / "hero-video.mp4")
     # only the photos this build actually points at
     img_names = ([ph["file"] for ph in photos.PHOTOS]
                  + [ph["file"] for ph in photos.STOCK] + [name for name, _ in LIBRARY]
