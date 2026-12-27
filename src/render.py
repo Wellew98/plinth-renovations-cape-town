@@ -338,16 +338,16 @@ def build_home():
         + steps(FLOW)
     )
     home_gallery = [
-        photos.by_file("kitchen-renovation-cape-town.jpg"),
-        photos.by_file("bathroom-renovation-cape-town.jpg"),
-        photos.by_file("glass-roof-patio-extension-cape-town.jpg"),
+        photos.by_file("kitchen-timber-ceiling-cape-town.jpg"),
+        photos.by_file("recessed-ceiling-led-lighting-cape-town.jpg"),
+        photos.by_file("curved-ceiling-led-strip.jpg"),
         photos.by_file("plasterboard-bulkhead-ceiling-cape-town.jpg"),
         photos.by_file("interior-renovation-in-progress-cape-town.jpg"),
         photos.by_file("covered-patio-under-construction.jpg"),
     ]
     body += section(
         head("04", "Stages", "Finished rooms and work in progress",
-             "Finished rooms next to work still in progress. " + PHOTO_NOTE)
+             "Finished rooms next to work still in progress. " + TEAM_NOTE)
         + gallery(home_gallery)
         + '<div class="center-cta"><a class="chip" href="/our-work">'
           "See more photos &rarr;</a></div>",
@@ -707,6 +707,9 @@ ABOUT_PARAS = (
     "up most of Cape Town: facebrick and plaster 70s to 90s houses, townhouses and family homes "
     "that need real work done properly, not a patch that fails by the next winter.</p>"
 )
+# for galleries where every photo is one the owner marked as the team's own
+TEAM_NOTE = ("These photos show work our team did before Plinth. "
+             "They are not completed Plinth projects.")
 
 
 def build_about():
@@ -731,10 +734,10 @@ def build_about():
         cls="blueprint",
     )
     body += section(
-        head("02", "Photos", "The kind of work we take on", PHOTO_NOTE)
+        head("02", "Photos", "The kind of work we take on", TEAM_NOTE)
         + gallery([photos.by_file("kitchen-renovation-cape-town.jpg"),
-                   photos.by_file("bathroom-renovation-cape-town.jpg"),
-                   photos.by_file("renovated-home-exterior-cape-town.jpg")])
+                   photos.by_file("recessed-ceiling-led-lighting-cape-town.jpg"),
+                   photos.by_file("commercial-ceiling-coffers-cape-town.jpg")])
     )
     body += section(
         head("03", "How It Works", "From first call to final walkthrough") + steps(FLOW)
@@ -751,19 +754,19 @@ def build_about():
 def build_work():
     body = page_hero(
         "Gallery", "Renovation work in Cape Town",
-        "Kitchens, ceilings, a bathroom and a patio, some finished and some in progress. " + PHOTO_NOTE,
+        "Kitchens, ceilings and a patio, some finished and some in progress. " + TEAM_NOTE,
         kicker="Finished and in progress",
     )
     body += section(
         head("01", "Gallery", "Finished rooms and work in progress",
              "Each caption says what the photo shows.")
-        + gallery(photos.PHOTOS + [photos.HERO], eager=3)
+        + gallery(photos.PHOTOS, eager=3)
         + cta_band("Want your home done like this?",
                    "Send photos of the space and you will get a written estimate, free.")
     )
     return page(
         "our-work", "Renovation Photos | Plinth Renovations, Cape Town",
-        "Photos of kitchens, ceilings, a bathroom and a patio, both finished rooms and work "
+        "Photos of kitchens, ceilings and a patio, both finished rooms and work "
         "still in progress.", body, crumbs=[("Our Work", "/our-work")],
     )
 
@@ -984,7 +987,7 @@ def copy_assets():
     )
 
     # only the photos this build actually points at
-    img_names = ([photos.HERO["file"]] + [ph["file"] for ph in photos.PHOTOS]
+    img_names = ([ph["file"] for ph in photos.PHOTOS]
                  + [ph["file"] for ph in photos.STOCK] + [name for name, _ in LIBRARY]
                  + ["IMG-20260902-WA0017.jpg"])
     for name in img_names:
@@ -1100,7 +1103,7 @@ def main():
     for slug, html, _ in pages:
         (OUT / (f"{slug}.html" if slug else "index.html")).write_text(html, encoding="utf-8")
 
-    img_map = {"our-work": [ph["file"] for ph in photos.PHOTOS] + [photos.HERO["file"]]}
+    img_map = {"our-work": [ph["file"] for ph in photos.PHOTOS]}
     for svc in SERVICES:
         slug = svc["slug"]
         pics = [ph["file"] for ph in photos.PHOTOS if ph["service"] == PHOTO_KEY.get(svc["key"], "waterproofing")]

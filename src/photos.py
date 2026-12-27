@@ -1,9 +1,8 @@
 """Photography used on the site, named for search and described accurately.
 
-These are NOT documented Plinth jobs. They are photographs Wellington downloaded
-in 2025 while building the previous site; their provenance and licence are not
-recorded. They are retained because he uses them and asked that relevance matter
-more than origin, but nothing on the site should claim they are Plinth's own work.
+These are NOT Plinth jobs. The owner confirmed on 2026-12-27 that every photo listed
+here is work the team did before Plinth. Photos marked as internet images were taken
+out the same day. Nothing on the site should call these completed Plinth projects.
 
 Licensed, subject-matched photography lives in library.py and is used for the
 service galleries.
@@ -12,13 +11,6 @@ The filenames carry the service and the city, because that is what a Cape Town
 search looks like; the alts say what is visible in the frame.
 """
 
-HERO = {
-    "src": "IMG-20260903-WA0034.jpg",
-    "file": "renovated-home-exterior-cape-town.jpg",
-    "alt": "White plastered house with a pitched roof and a paved driveway",
-    "caption": "White plastered house, paved driveway",
-}
-
 PHOTOS = [
     {
         "src": "IMG-20260903-WA0033.jpg",
@@ -26,20 +18,6 @@ PHOTOS = [
         "alt": "Finished kitchen with a stone island, timber cabinetry and pendant lights",
         "caption": "Kitchen: stone island, timber joinery",
         "service": "kitchen-renovations",
-    },
-    {
-        "src": "svc-bathroom.jpg",
-        "file": "bathroom-renovation-cape-town.jpg",
-        "alt": "Completed bathroom with a walk-in shower, floating vanity and full-height tiling",
-        "caption": "Bathroom: walk-in shower, floating vanity",
-        "service": "bathroom-renovations",
-    },
-    {
-        "src": "IMG-20260903-WA0028.jpg",
-        "file": "glass-roof-patio-extension-cape-town.jpg",
-        "alt": "Timber frame over a paved courtyard, with two men looking on",
-        "caption": "Timber patio frame going up",
-        "service": "home-extensions",
     },
     {
         "src": "IMG-20260902-WA0018.jpg",
@@ -146,13 +124,6 @@ PHOTOS = [
         "service": "home-renovations",
     },
     {
-        "src": "IMG-20260902-WA0006.jpg",
-        "file": "boardroom-fitout-cape-town.jpg",
-        "alt": "Boardroom with a slatted ceiling feature, a long table and wrapped chairs",
-        "caption": "Boardroom before handover",
-        "service": "home-renovations",
-    },
-    {
         "src": "IMG-20260903-WA0030.jpg",
         "file": "kitchen-units-led-strip.jpg",
         "alt": "Long timber kitchen units with LED strips underneath and one drawer front still to fit",
@@ -169,12 +140,16 @@ PHOTOS = [
 ]
 
 
+# The home banner and share image. Confirmed as the team's own photo on 2026-12-27.
+HERO = next(p for p in PHOTOS if p["file"] == "kitchen-renovation-cape-town.jpg")
+
+
 def by_file(name):
     from library import LIBRARY
     for _n, _a in LIBRARY:
         if _n == name:
             return {"file": _n, "alt": _a, "caption": _a}
-    for p in [HERO] + PHOTOS + STOCK:
+    for p in PHOTOS + STOCK:
         if p["file"] == name:
             return p
     raise KeyError(name)
